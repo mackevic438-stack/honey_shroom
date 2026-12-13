@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ликёр «Грибной мёд» — Научно-технологическое исследование</title>
+
+  <!-- Шрифты Inter и Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js для интерактивных графиков -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            card: '#FFFFFF',
+            borderWarm: '#E6E2DA',
+            ink: '#18181B',
+            muted: '#52525B',
+            amberDeep: '#B45309',
+            amberWarm: '#D97706',
+            oliveForest: '#3F6212',
+            oliveSoft: '#ECFCCB',
+            amberSoft: '#FEF3C7',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Тонкая ботаническая сетка и акценты */
+    body {
+      background-color: #FAF8F5;
+      color: #18181B;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .editorial-grid {
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(217, 119, 6, 0.06), transparent 42%),
+        radial-gradient(circle at 92% 85%, rgba(63, 98, 18, 0.05), transparent 45%);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Кастомные скроллбары для таблиц на мобильных устройствах */
+    .table-wrap::-webkit-scrollbar {
+      height: 6px;
+    }
+    .table-wrap::-webkit-scrollbar-track {
+      background: #F5F2EC;
+      border-radius: 9999px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: #D6D0C4;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="editorial-grid antialiased selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- Навигационная панель с адаптивным меню -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E6E2DA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-amber-100 border border-amber-300/80 flex items-center justify-center text-amber-800 font-serif font-bold text-lg transition-transform group-hover:scale-105">
+          ГМ
+        </span>
+        <div class="leading-tight">
+          <span class="block font-semibold text-sm tracking-tight text-[#18181B]">«Грибной мёд»</span>
+          <span class="block text-[11px] text-[#52525B]">Научный портал • СТБ 2500-2017</span>
+        </div>
+      </a>
+
+      <!-- Десктопная навигация -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#52525B]">
+        <a href="#concept" class="hover:text-[#B45309] transition-colors">Концепция</a>
+        <a href="#raw-materials" class="hover:text-[#B45309] transition-colors">Сырьё и контроль</a>
+        <a href="#technology" class="hover:text-[#B45309] transition-colors">Технология</a>
+        <a href="#blending" class="hover:text-[#B45309] transition-colors">Купаж и расчёт</a>
+        <a href="#analytics" class="hover:text-[#B45309] transition-colors">Аналитика и сенсорика</a>
+        <a href="#standards" class="hover:text-[#B45309] transition-colors">Нормативы</a>
+      </nav>
+
+      <!-- Кнопка быстрого перехода к калькулятору -->
+      <div class="hidden sm:flex items-center gap-2">
+        <a href="#blending" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-[#B45309] text-white hover:bg-[#92400E] transition-colors shadow-sm">
+          Рецептуры купажа
+        </a>
+      </div>
+
+      <!-- Кнопка мобильного меню -->
+      <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" class="md:hidden p-2 rounded-xl border border-[#E6E2DA] bg-white text-[#18181B] hover:bg-stone-100 transition-colors">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Мобильное выпадающее меню -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#E6E2DA] bg-[#FAF8F5] px-4 py-3 space-y-1 text-sm font-medium text-[#18181B]">
+      <a href="#concept" class="block py-2 px-3 rounded-xl hover:bg-white">Концепция и цель</a>
+      <a href="#raw-materials" class="block py-2 px-3 rounded-xl hover:bg-white">Сырьё и лабораторный контроль</a>
+      <a href="#technology" class="block py-2 px-3 rounded-xl hover:bg-white">Технология и настои</a>
+      <a href="#blending" class="block py-2 px-3 rounded-xl hover:bg-white">Интерактивный купаж и расчёт</a>
+      <a href="#analytics" class="block py-2 px-3 rounded-xl hover:bg-white">Графики и органолептика</a>
+      <a href="#standards" class="block py-2 px-3 rounded-xl hover:bg-white">Нормативная база</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO / ВВЕДЕНИЕ -->
+    <section class="pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-[#E6E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+              Научно-исследовательская работа • Ликёро-водочное производство
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#18181B] leading-[1.08]">
+              Ликёр «Грибной мёд» на белых сушёных грибах и гречишном мёде
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#52525B] leading-relaxed max-w-2xl">
+              Разработка рецептур и технологических схем приготовления десертного ликёра с использованием спиртового настоя белого гриба (<span class="italic">Boletus edulis</span>), гречишного мёда, пряно-цитрусовых экстрактов и двух вариантов спиртовой основы — <strong class="text-[#18181B] font-semibold">яблочного (25,0% об.)</strong> и <strong class="text-[#18181B] font-semibold">ржаного (21,0% об.)</strong> дистиллятов.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#blending" class="px-5 py-3 rounded-2xl bg-[#B45309] text-white font-semibold text-sm hover:bg-[#92400E] transition-all shadow-sm">
+                Перейти к расчётам купажа
+              </a>
+              <a href="#analytics" class="px-5 py-3 rounded-2xl bg-white text-[#18181B] border border-[#E6E2DA] font-semibold text-sm hover:bg-stone-50 transition-all">
+                Смотреть графики и дегустацию
+              </a>
+            </div>
+          </div>
+
+          <!-- Сводная карточка параметров исследования -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl border border-[#E6E2DA] p-6 sm:p-7 shadow-sm space-y-5">
+              <div class="flex items-center justify-between border-b border-[#E6E2DA] pb-4">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-[#52525B] font-semibold">Классификация</span>
+                  <h2 class="text-lg font-bold text-[#18181B] mt-0.5">СТБ 2500-2017 • ГОСТ 32071-2013</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFCCB] text-[#3F6212] border border-lime-200">
+                  2 варианта купажа
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 tabular-nums">
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E2DA]">
+                  <span class="block text-xs text-[#52525B]">Яблочный вариант</span>
+                  <span class="block text-2xl font-bold text-[#B45309] mt-1">25,0% об.</span>
+                  <span class="block text-xs text-[#52525B] mt-1">Оценка: 22 балла</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E2DA]">
+                  <span class="block text-xs text-[#52525B]">Ржаной вариант</span>
+                  <span class="block text-2xl font-bold text-[#3F6212] mt-1">21,0% об.</span>
+                  <span class="block text-xs text-[#52525B] mt-1">Оценка: 23 балла</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E2DA]">
+                  <span class="block text-xs text-[#52525B]">Сахар в купаже</span>
+                  <span class="block text-xl font-bold text-[#18181B] mt-1">24,1 г/100 см³</span>
+                  <span class="block text-xs text-[#52525B] mt-1">Гречишный мёд</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E2DA]">
+                  <span class="block text-xs text-[#52525B]">Экстракт напитка</span>
+                  <span class="block text-xl font-bold text-[#18181B] mt-1">23,8 / 25,2 г</span>
+                  <span class="block text-xs text-[#52525B] mt-1">на 100 см³</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-[#52525B] leading-relaxed">
+                <strong class="text-[#18181B]">Объект исследования:</strong> процесс приготовления ликёра со спиртовым настоем белых сушёных грибов и гречишного мёда. <strong class="text-[#18181B]">Предмет:</strong> рецептурный состав, экстрагирование, купажирование, физико-химические и органолептические свойства.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 1: КОНЦЕПЦИЯ И ХАРАКТЕРИСТИКА ПРОДУКТОВ -->
+    <section id="concept" class="py-14 sm:py-16 border-b border-[#E6E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#B45309]">01 • Концепция и цель работы</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B]">
+            Гармония лесного умами, гречишного мёда и пряно-цитрусовых нот
+          </h2>
+          <p class="text-[#52525B] text-base leading-relaxed">
+            Сочетание экстракта белых сушёных грибов, тёмно-янтарного гречишного мёда, корицы, гвоздики и цедры апельсина требует точного баланса. Цель работы — исследовать возможность создания такого ликёра и разработать предварительную технологическую схему его получения на базе яблочного и ржаного дистиллятов.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-3 hover:border-amber-300 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm">01</div>
+            <h3 class="font-bold text-lg text-[#18181B]">Белые сушёные грибы</h3>
+            <p class="text-sm text-[#52525B] leading-relaxed">
+              <span class="italic">Boletus edulis</span>. Содержат 1-октен-3-ол, 3-октанон, аминокислоты, полисахариды и жареные/ореховые ноты, усиливающиеся после сухой обжарки.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-3 hover:border-amber-300 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm">02</div>
+            <h3 class="font-bold text-lg text-[#18181B]">Гречишный мёд</h3>
+            <p class="text-sm text-[#52525B] leading-relaxed">
+              Тёмно-янтарный цвет, насыщенный пряный аромат, сладость с лёгкой горчинкой, глюкоза, фруктоза, органические кислоты и минеральные вещества.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-3 hover:border-lime-400 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-[#ECFCCB] text-[#3F6212] flex items-center justify-center font-bold text-sm">03</div>
+            <h3 class="font-bold text-lg text-[#18181B]">Пряности и цитрус</h3>
+            <p class="text-sm text-[#52525B] leading-relaxed">
+              Корица (коричный альдегид), гвоздика (эвгенол) и цедра апельсина (лимонен, без горького альбедо) формируют свежий пряно-цитрусовый акцент.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-3 hover:border-lime-400 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-[#ECFCCB] text-[#3F6212] flex items-center justify-center font-bold text-sm">04</div>
+            <h3 class="font-bold text-lg text-[#18181B]">Два типа дистиллята</h3>
+            <p class="text-sm text-[#52525B] leading-relaxed">
+              Яблочный дистиллят придаёт фруктовую мягкость (25,0% об.), а ржаной дистиллят — хлебно-зерновую структуру и плотность (21,0% об.).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: СЫРЬЁ И МЕТОДЫ ЛАБОРАТОРНОГО КОНТРОЛЯ -->
+    <section id="raw-materials" class="py-14 sm:py-16 border-b border-[#E6E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-3xl space-y-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#3F6212]">02 • Объекты и методы исследований</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B]">
+              Лабораторный контроль сырья и полупродуктов
+            </h2>
+            <p class="text-[#52525B] text-base leading-relaxed">
+              Исследованы зерно ржи продовольственной, свежие яблоки, сушёные белые грибы, гречишный мёд, сусло и зрелые бражки по действующим стандартам.
+            </p>
+          </div>
+        </div>
+
+        <!-- Карточки фактических показателей сырья -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Рожь -->
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-[#18181B]">Зерно ржи</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-[#52525B]">ГОСТ 16990-2017</span>
+            </div>
+            <dl class="space-y-2.5 text-sm tabular-nums">
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Влажность (СЭШ-3М, 130 °C)</dt>
+                <dd class="font-semibold text-[#18181B]">13,0%</dd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Крахмал (метод Эверса)</dt>
+                <dd class="font-semibold text-[#B45309]">65,39%</dd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Кислотность по болтушке</dt>
+                <dd class="font-semibold text-[#18181B]">2,2 град.</dd>
+              </div>
+              <div class="flex justify-between py-1">
+                <dt class="text-[#52525B]">Сорная / зерновая примесь</dt>
+                <dd class="font-semibold text-[#18181B]">0,4% / 1,2%</dd>
+              </div>
+            </dl>
+            <p class="text-xs text-[#52525B]">
+              Цвет серо-зелёный с желтоватым оттенком, запах свежего зерна ржи. Учитывается повышенная вязкость пентозанов (арабиноксиланов).
+            </p>
+          </div>
+
+          <!-- Яблоки -->
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-[#18181B]">Яблоки свежие</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-[#52525B]">ГОСТ 27572-2017</span>
+            </div>
+            <dl class="space-y-2.5 text-sm tabular-nums">
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Сухие вещества (рефрактометр)</dt>
+                <dd class="font-semibold text-[#3F6212]">13%</dd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Активная кислотность</dt>
+                <dd class="font-semibold text-[#18181B]">pH 5,3</dd>
+              </div>
+              <div class="flex justify-between py-1">
+                <dt class="text-[#52525B]">Титруемая кислотность</dt>
+                <dd class="font-semibold text-[#18181B]">0,4 г/дм³</dd>
+              </div>
+            </dl>
+            <p class="text-xs text-[#52525B]">
+              При переработке плодового сырья контролируется образование метанола при деметоксилировании пектиновых веществ; загнившие и заплесневелые плоды исключаются.
+            </p>
+          </div>
+
+          <!-- Белые грибы сушёные -->
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-[#18181B]">Белые грибы сушёные</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-[#52525B]">ГОСТ 33318-2015</span>
+            </div>
+            <dl class="space-y-2.5 text-sm tabular-nums">
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Массовая доля сухих веществ</dt>
+                <dd class="font-semibold text-[#B45309]">91,83%</dd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Массовая доля влаги (105 °C)</dt>
+                <dd class="font-semibold text-[#18181B]">8,17%</dd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Внешний вид и консистенция</dt>
+                <dd class="font-semibold text-[#18181B]">Пластины, эластичная</dd>
+              </div>
+              <div class="flex justify-between py-1">
+                <dt class="text-[#52525B]">Цвет и запах</dt>
+                <dd class="font-semibold text-[#18181B]">Однородный, грибной</dd>
+              </div>
+            </dl>
+            <p class="text-xs text-[#52525B]">
+              Высокая концентрация сухих веществ обеспечивает насыщенность спиртового экстракта; горелые, сырые и повреждённые экземпляры не допускаются.
+            </p>
+          </div>
+
+          <!-- Гречишный мёд -->
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-[#18181B]">Гречишный мёд</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-[#52525B]">ГОСТ 19792-2017</span>
+            </div>
+            <dl class="space-y-2.5 text-sm tabular-nums">
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Цвет</dt>
+                <dd class="font-semibold text-[#B45309]">Тёмно-янтарный</dd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Консистенция</dt>
+                <dd class="font-semibold text-[#18181B]">Густой, тягучий</dd>
+              </div>
+              <div class="flex justify-between py-1 border-b border-stone-100">
+                <dt class="text-[#52525B]">Аромат</dt>
+                <dd class="font-semibold text-[#18181B]">Приятный, пряный</dd>
+              </div>
+              <div class="flex justify-between py-1">
+                <dt class="text-[#52525B]">Вкус</dt>
+                <dd class="font-semibold text-[#18181B]">Сладкий, с горчинкой</dd>
+              </div>
+            </dl>
+            <p class="text-xs text-[#52525B]">
+              По ГОСТ 19792-2017: вода ≤ 20%, редуцирующие сахара ≥ 65%, диастазное число ≥ 8 ед. Готе, ГМФ ≤ 25 мг/кг.
+            </p>
+          </div>
+        </div>
+
+        <!-- Сравнительная таблица сусла и зрелых бражек -->
+        <div class="bg-white rounded-2xl border border-[#E6E2DA] overflow-hidden shadow-sm">
+          <div class="px-6 py-4 border-b border-[#E6E2DA] bg-[#FAF8F5] flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-base text-[#18181B]">Показатели сусла и зрелых бражек при получении дистиллятов</h3>
+            <span class="text-xs text-[#52525B]">Дрожжи: <span class="italic">Saccharomyces cerevisiae</span> (спиртовые дрожжи / Lalvin EC-1118)</span>
+          </div>
+          <div class="table-wrap overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse tabular-nums">
+              <thead>
+                <tr class="border-b border-[#E6E2DA] text-xs uppercase tracking-wider text-[#52525B] bg-stone-50/60">
+                  <th class="py-3.5 px-5 font-semibold">Показатель</th>
+                  <th class="py-3.5 px-5 font-semibold">Ржаное сусло</th>
+                  <th class="py-3.5 px-5 font-semibold">Зрелая ржаная бражка</th>
+                  <th class="py-3.5 px-5 font-semibold">Яблочное сусло (нач.)</th>
+                  <th class="py-3.5 px-5 font-semibold">Зрелая яблочная брага</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E6E2DA]">
+                <tr>
+                  <td class="py-3 px-5 font-medium text-[#18181B]">Сухие вещества (СВ), %</td>
+                  <td class="py-3 px-5">20,5% (сбраж. 18,4%)</td>
+                  <td class="py-3 px-5">3,8% (видимые)</td>
+                  <td class="py-3 px-5">23,0% (внесено 2800 г сахара)</td>
+                  <td class="py-3 px-5">7,0% (несброж. 1,2 г/100 см³)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-5 font-medium text-[#18181B]">Активная кислотность, pH</td>
+                  <td class="py-3 px-5">5,3</td>
+                  <td class="py-3 px-5">4,05</td>
+                  <td class="py-3 px-5">5,3</td>
+                  <td class="py-3 px-5">5,17 (3-я неделя)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-5 font-medium text-[#18181B]">Кислотность / Спирт</td>
+                  <td class="py-3 px-5">Йодная проба: жёлтый</td>
+                  <td class="py-3 px-5">7,1 град. • 9,5% об.</td>
+                  <td class="py-3 px-5">4,2 г/дм³</td>
+                  <td class="py-3 px-5">14% об. (на перегонку 20 дм³)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: ТЕХНОЛОГИЯ ДИСТИЛЛЯТОВ И НАСТОЕВ -->
+    <section id="technology" class="py-14 sm:py-16 border-b border-[#E6E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="max-w-3xl space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#B45309]">03 • Технологические режимы</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B]">
+            Получение дистиллятов, экстрактов и сиропа
+          </h2>
+          <p class="text-[#52525B] text-base leading-relaxed">
+            Точное соблюдение температур, времени экстракции и фракционного отбора позволяет сохранить целевые летучие примеси (эфиры, высшие спирты, альдегиды) и избежать дефектов (фурфурола, горечи альбедо или гидроксиметилфурфураля).
+          </p>
+        </div>
+
+        <!-- Дистилляция: ржаной и яблочный -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 sm:p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-xl text-[#18181B]">Ржаной дистиллят (40,0% об.)</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">Ферментативный гидролиз</span>
+            </div>
+            <p class="text-sm text-[#52525B] leading-relaxed">
+              4 кг размолотой ржи (&lt; 1 мм не менее 95%) смешаны с 16 л воды (52 °C, гидромодуль 1:3). Разжижение α-амилазой (55 °C — 15 мин, 70 °C — 120 мин, 90 °C — 40 мин), осахаривание глюкоамилазой при 56 °C (30 мин). Брожение 3 суток при 27–29 °C с дрожжами <span class="italic">S. cerevisiae</span> (0,5 г/дм³).
+            </p>
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA] text-xs text-[#52525B] space-y-1.5 tabular-nums">
+              <p><strong class="text-[#18181B]">Первичная перегонка:</strong> из 15,0 л бражки (9,5% об.) получено 4,85 л спирта-сырца (28,0% об.).</p>
+              <p><strong class="text-[#18181B]">Вторичная дробная перегонка (2000 мл сырца 28,0% об.):</strong></p>
+              <p>• Головная (78,2–79,5 °C): 100 мл, 83,0% об. (в непищевые отходы)</p>
+              <p>• Средняя (79,5–86,0 °C, до 40,0% об. в струе): 1600 мл, 40,0% об.</p>
+              <p>• Хвостовая (86,0–96,5 °C, от 40,0% до 10,0% об.): 300 мл, 26,0% об.</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 sm:p-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-xl text-[#18181B]">Яблочный дистиллят (57% об. средн.)</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFCCB] text-[#3F6212] border border-lime-200">Прямое брожение сахаров</span>
+            </div>
+            <p class="text-sm text-[#52525B] leading-relaxed">
+              Свежие яблоки переработаны на соковыжималке; концентрация СВ доведена до 23% внесением 2800 г сахара. Брожение в ёмкости 36 дм³ с дрожжами Lalvin EC-1118 (10 г, регидратация при 33 °C 15 мин) при 25 °C в течение 4 недель без сульфитации и азотной подкормки.
+            </p>
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA] text-xs text-[#52525B] space-y-1.5 tabular-nums">
+              <p><strong class="text-[#18181B]">Зрелая брага:</strong> сухая, кисловатая, аромат мочёных яблок, крепость 14% об.</p>
+              <p><strong class="text-[#18181B]">Перегонка (20 дм³ браги после снятия с осадка, 90 °C):</strong></p>
+              <p>• Головная фракция: 600 см³ (3% от браги), средняя крепость 75% об. (не использовалась)</p>
+              <p>• Средняя фракция («сердце»): 3300 см³, средняя крепость 57% об. (отбор до 30% об. в погоне)</p>
+              <p>• Хвостовая фракция: не отбиралась, осталась в кубовом остатке</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Три полуфабриката для купажа -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Грибной настой -->
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-3">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#B45309]">Настой № 1 • Грибной</span>
+            <h3 class="font-bold text-lg text-[#18181B]">20 г белых грибов + 225 мл дистиллята (40% об.)</h3>
+            <ul class="text-sm text-[#52525B] space-y-2 list-disc list-inside">
+              <li>Крупное измельчение шляпок (без порошка, чтобы избежать пригара и проблем с фильтрацией).</li>
+              <li><strong class="text-[#18181B]">Сухая обжарка:</strong> 1–3 мин на сухой сковороде с толстым дном без масла при постоянном помешивании до светло-коричневого тона и усиления аромата; быстрое охлаждение на холодной поверхности.</li>
+              <li><strong class="text-[#18181B]">Экстракция:</strong> 24–72 ч при комнатной температуре в темноте, фильтрация через марлю.</li>
+            </ul>
+          </div>
+
+          <!-- Пряно-цитрусовый настой -->
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-3">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#3F6212]">Настой № 2 • Пряно-цитрусовый</span>
+            <h3 class="font-bold text-lg text-[#18181B]">Корица 1 г + гвоздика 1 бутон + цедра 5 г</h3>
+            <ul class="text-sm text-[#52525B] space-y-2 list-disc list-inside">
+              <li>Экстрагент: 40 мл дистиллята крепостью 40,0% об. (в расчётах купажа для пряно-цитрусового настоя указана крепость 60,0% об.).</li>
+              <li>Наружный слой цедры апельсина без белого альбедо для исключения горечи.</li>
+              <li><strong class="text-[#18181B]">Экстракция:</strong> 12–24 ч в защищённом от света месте с промежуточной органолептической оценкой через 12 ч.</li>
+            </ul>
+          </div>
+
+          <!-- Медовый сироп и кислота -->
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-3">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#B45309]">Сироп и кислота</span>
+            <h3 class="font-bold text-lg text-[#18181B]">Медовый сироп и 10% лимонная кислота</h3>
+            <ul class="text-sm text-[#52525B] space-y-2 list-disc list-inside">
+              <li><strong class="text-[#18181B]">Медовый сироп:</strong> 100 г гречишного мёда на 200 мл умягчённой воды при 40–50 °C до полного растворения. Кипячение не проводится во избежание роста ГМФ и потери аромата.</li>
+              <li><strong class="text-[#18181B]">10% раствор лимонной кислоты:</strong> 0,5 г кислоты + 4,5 мл воды (всего 5,0 мл, содержит 0,5 г кислоты), готовится перед внесением для баланса сладости.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: ИНТЕРАКТИВНЫЙ ПЕРЕКЛЮЧАТЕЛЬ И КАЛЬКУЛЯТОР КУПАЖА -->
+    <section id="blending" class="py-14 sm:py-16 border-b border-[#E6E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#B45309]">04 • Расчёт рецептур купажа</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B]">
+              Интерактивный переключатель вариантов и калькулятор масштаба
+            </h2>
+            <p class="text-[#52525B] text-sm sm:text-base">
+              Выберите вариант дистиллята и масштаб производства (лабораторные 0,5 л или промышленные 1000 дал) либо задайте произвольный объём партии.
+            </p>
+          </div>
+
+          <!-- Переключатель варианта дистиллята -->
+          <div class="inline-flex p-1.5 rounded-2xl bg-white border border-[#E6E2DA] shadow-sm self-start">
+            <button id="btnApple" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-[#B45309] text-white">
+              Яблочный дистиллят (25,0% об.)
+            </button>
+            <button id="btnRye" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-[#52525B] hover:text-[#18181B]">
+              Ржаной дистиллят (21,0% об.)
+            </button>
+          </div>
+        </div>
+
+        <!-- Панель управления масштабом -->
+        <div class="bg-white rounded-2xl border border-[#E6E2DA] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#52525B] mr-1">Масштаб:</span>
+            <button id="scale05" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white transition-colors">
+              0,5 л (лабораторный)
+            </button>
+            <button id="scale1000dal" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] text-[#18181B] border border-[#E6E2DA] hover:bg-stone-100 transition-colors">
+              1000 дал (10 000 л)
+            </button>
+            <button id="scaleCustom" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] text-[#18181B] border border-[#E6E2DA] hover:bg-stone-100 transition-colors">
+              Свой объём (л)
+            </button>
+          </div>
+
+          <div id="customVolumeWrap" class="hidden flex items-center gap-3">
+            <label for="customVolumeInput" class="text-xs font-medium text-[#52525B]">Объём купажа, л:</label>
+            <input id="customVolumeInput" type="number" min="0.1" max="100000" step="0.5" value="10" class="w-32 px-3 py-1.5 rounded-xl border border-[#E6E2DA] bg-[#FAF8F5] text-sm font-semibold tabular-nums focus:outline-none focus:border-[#B45309]" />
+          </div>
+
+          <div id="blendBadge" class="text-xs sm:text-sm font-medium text-[#3F6212] bg-[#ECFCCB] px-3.5 py-2 rounded-xl border border-lime-200 tabular-nums">
+            Целевая крепость: 25,0% об. • Общий безводный спирт: 125 мл (на 0,5 л)
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Таблица рецептуры -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E6E2DA] overflow-hidden shadow-sm">
+            <div class="px-6 py-4 border-b border-[#E6E2DA] flex items-center justify-between">
+              <h3 id="recipeTitle" class="font-bold text-base text-[#18181B]">Рецептура купажа на яблочном дистилляте (на 0,5 л)</h3>
+              <span id="recipeUnit" class="text-xs font-semibold text-[#52525B] uppercase">Расход, мл</span>
+            </div>
+            <div class="table-wrap overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse tabular-nums">
+                <thead>
+                  <tr class="border-b border-[#E6E2DA] text-xs uppercase tracking-wider text-[#52525B] bg-[#FAF8F5]">
+                    <th class="py-3 px-5 font-semibold">Компонент</th>
+                    <th class="py-3 px-5 font-semibold">Крепость, % об.</th>
+                    <th id="thAmount" class="py-3 px-5 font-semibold text-right">Расход, мл</th>
+                  </tr>
+                </thead>
+                <tbody id="recipeTableBody" class="divide-y divide-[#E6E2DA]"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Расчёт спиртового баланса и физико-химические показатели -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-3 shadow-sm">
+              <h3 class="font-bold text-base text-[#18181B]">Спиртовой баланс (база 0,5 л / 500 мл)</h3>
+              <div id="alcoholCalcDetails" class="text-sm text-[#52525B] space-y-2 tabular-nums leading-relaxed"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 space-y-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base text-[#18181B]">Физико-химические показатели</h3>
+                <span class="text-xs text-[#52525B]">ГОСТ 32071-2013</span>
+              </div>
+              <div id="physchemCards" class="grid grid-cols-2 gap-3 tabular-nums"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 5: ИНТЕРАКТИВНЫЕ ГРАФИКИ И ОРГАНОЛЕПТИКА -->
+    <section id="analytics" class="py-14 sm:py-16 border-b border-[#E6E2DA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl space-y-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#3F6212]">05 • Аналитика и дегустация</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B]">
+            Динамика брожения, фракции дистилляции и сенсорные профили
+          </h2>
+          <p class="text-[#52525B] text-base leading-relaxed">
+            Результаты экспериментальных наблюдений и балльной оценки по ГОСТ 7190-2013 (шкала 25 баллов: 23–25 — отлично, 19–22 — хорошо, 15–18 — удовлетворительно, ≤ 14 — не допускается).
+          </p>
+        </div>
+
+        <!-- Ряд из двух графиков: брожение яблочного сусла и фракции ржаного спирта-сырца -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-lg text-[#18181B]">Брожение яблочного сусла (недели 1–4)</h3>
+                <p class="text-xs text-[#52525B]">СВ по рефрактометру (%): 23% → 16% → 8% → 7% • степень сбраживания 69,6%</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 tabular-nums">69,6%</span>
+            </div>
+            <div class="h-64">
+              <canvas id="fermentationChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E6E2DA] p-6 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-lg text-[#18181B]">Фракции дробной перегонки ржаного сырца</h3>
+                <p class="text-xs text-[#52525B]">Исходно 2000 мл (28,0% об.): головная 100 мл (83,0%), средняя 1600 мл (40,0%), хвостовая 300 мл (26,0%)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#ECFCCB] text-[#3F6212] border border-lime-200 tabular-nums">2000 мл</span>
+            </div>
+            <div class="h-64">
+              <canvas id="fractionsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Органолептическая оценка и дескрипторы -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E6E2DA] p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg text-[#18181B]">Профиль дескрипторов и итоговые баллы (ГОСТ 7190-2013)</h3>
+            <p class="text-xs text-[#52525B]">
+              Сравнение дескрипторов (прозрачность, вкус, цвет, запах, аромат) и балльной оценки: <strong>22 балла</strong> (яблочный дистиллят) против <strong>23 баллов</strong> (ржаной дистиллят).
+            </p>
+            <div class="h-72">
+              <canvas id="sensoryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E6E2DA] p-6 shadow-sm space-y-5">
+            <h3 class="font-bold text-lg text-[#18181B]">Результаты балльной и органолептической оценки</h3>
+            <div class="table-wrap overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse tabular-nums">
+                <thead>
+                  <tr class="border-b border-[#E6E2DA] text-xs uppercase tracking-wider text-[#52525B] bg-[#FAF8F5]">
+                    <th class="py-3 px-4 font-semibold">Показатель</th>
+                    <th class="py-3 px-4 font-semibold text-center">На яблочном</th>
+                    <th class="py-3 px-4 font-semibold text-center">На ржаном</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E6E2DA]">
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-[#18181B]">Внешний вид, прозрачность, цвет</td>
+                    <td class="py-3 px-4 text-center font-semibold">7</td>
+                    <td class="py-3 px-4 text-center font-semibold">7</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-[#18181B]">Запах и аромат</td>
+                    <td class="py-3 px-4 text-center font-semibold">8</td>
+                    <td class="py-3 px-4 text-center font-semibold">8</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-medium text-[#18181B]">Вкус</td>
+                    <td class="py-3 px-4 text-center font-semibold">7</td>
+                    <td class="py-3 px-4 text-center font-semibold text-[#3F6212]">8</td>
+                  </tr>
+                  <tr class="bg-[#FAF8F5] font-bold">
+                    <td class="py-3.5 px-4 text-[#18181B]">Общий балл (по 25-балльной шкале)</td>
+                    <td class="py-3.5 px-4 text-center text-[#B45309] text-base">22</td>
+                    <td class="py-3.5 px-4 text-center text-[#3F6212] text-base">23</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-sm text-[#52525B] leading-relaxed">
+              Образцы прозрачные, без осадков; цвет янтарный; вкус полный и гармоничный; аромат лёгкий, ненавязчивый, с преобладанием грибных и цитрусовых оттенков. Оба варианта допускаются к реализации.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 6: ВЫВОДЫ И НОРМАТИВНАЯ БАЗА -->
+    <section id="standards" class="py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="bg-white rounded-3xl border border-[#E6E2DA] p-6 sm:p-8 shadow-sm space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#B45309]">06 • Заключение по работе</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#18181B]">Основные выводы исследования</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#52525B] leading-relaxed">
+            <p class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E2DA]">
+              Разработаны рецептуры и технологические схемы приготовления ликёра «Грибной мёд» на яблочном (25,0% об.) и ржаном (21,0% об.) дистиллятах.
+            </p>
+            <p class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E2DA]">
+              Определена технология подготовки и кратковременной сухой обжарки белых грибов (1–3 мин без масла) с последующим настаиванием (24–72 ч на 40% об.).
+            </p>
+            <p class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E2DA]">
+              Установлены режимы получения пряно-цитрусового настоя (12–24 ч), медового сиропа (40–50 °C без кипячения) и 10% раствора лимонной кислоты.
+            </p>
+            <p class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E6E2DA]">
+              Выполнены расчёты рецептур на лабораторный объём 500 мл и промышленный масштаб 1000 дал в соответствии с ГОСТ 32071-2013 и СТБ 2500-2017.
+            </p>
+          </div>
+        </div>
+
+        <!-- Подвал с нормативной базой -->
+        <footer class="pt-4 border-t border-[#E6E2DA] space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-[#52525B]">Нормативно-техническая база исследования</h3>
+            <span class="text-xs text-[#52525B]">По материалам научной работы «Ликёр «Грибной мёд»»</span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs text-[#52525B]">
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ГОСТ 16990-2017 (Рожь)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ГОСТ 27572-2017 (Яблоки свежие)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ГОСТ 33318-2015 (Грибы сушёные)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ГОСТ 19792-2017 (Мёд натуральный)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ГОСТ 33723-2016 (Дистиллят зерновой)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">СТБ 2354-2014 (Дистилляты фруктовые)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">СТБ 2500-2017 (Изделия ликёро-водочные)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ГОСТ 32071-2013 (Ликёры)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ГОСТ 7190-2013 (Органолептика)</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ТР ТС 021/2011</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-[#E6E2DA]">ТР ТС 029/2012</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Мобильное меню
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Данные по двум вариантам купажа (на лабораторный объём 500 мл / 0,5 л)
+    const blendData = {
+      apple: {
+        id: 'apple',
+        name: 'на яблочном дистилляте',
+        targetAbv: 25.0,
+        score: 22,
+        totalAbsAlcohol500: 125, // 500 * 25 / 100 = 125 мл
+        infusionsAbsAlcohol500: 48, // (100 + 20) * 40 / 100 = 48 мл
+        distillateAbsAlcohol500: 77, // 125 - 48 = 77 мл
+        calcSummary: `
+          <p>• Безводный спирт настоев: <strong class="text-[#18181B]">(100 + 20) × 40 / 100 = 48 мл</strong></p>
+          <p>• Общий безводный спирт (500 мл, 25% об.): <strong class="text-[#18181B]">500 × 25 / 100 = 125 мл</strong></p>
+          <p>• Спирт с яблочным дистиллятом: <strong class="text-[#18181B]">125 − 48 = 77 мл</strong></p>
+          <p>• Расчётная крепость 200 мл яблочного дистиллята: <strong class="text-[#B45309]">77 × 100 / 200 = 38,5% об.</strong></p>
+        `,
+        physchem: [
+          { label: 'Крепость (норма 15,0–30,0)', value: '25,0% об.' },
+          { label: 'Общий экстракт (≥ 10,0)', value: '23,8 г/100 см³' },
+          { label: 'Сахар в напитке', value: '24,1 г/100 см³' },
+          { label: 'Кислотность (0,1–1,5)', value: '0,40 г/100 см³' },
+        ],
+        components500: [
+          { name: 'Грибной настой', abv: '40,0', ml500: 100 },
+          { name: 'Яблочный дистиллят', abv: '38,5', ml500: 200 },
+          { name: 'Пряно-цитрусовый настой', abv: '60,0', ml500: 20 },
+          { name: 'Медовый сироп', abv: '—', ml500: 60 },
+          { name: 'Раствор лимонной кислоты (10%)', abv: '—', ml500: 5 },
+          { name: 'Вода питьевая исправленная', abv: '—', ml500: 115 },
+        ],
+      },
+      rye: {
+        id: 'rye',
+        name: 'на ржаном дистилляте',
+        targetAbv: 21.0,
+        score: 23,
+        totalAbsAlcohol500: 105, // 500 * 21 / 100 = 105 мл
+        infusionsAbsAlcohol500: 48, // (100 + 20) * 40 / 100 = 48 мл
+        distillateAbsAlcohol500: 53, // по расчёту раздела 3.4.2: V_рж.дист = 53 * 100 / 40 = 132,5 мл
+        calcSummary: `
+          <p>• Безводный спирт настоев: <strong class="text-[#18181B]">(100 + 20) × 40 / 100 = 48 мл</strong></p>
+          <p>• Общий безводный спирт (500 мл, 21% об.): <strong class="text-[#18181B]">500 × 21 / 100 = 105 мл</strong></p>
+          <p>• Объём ржаного дистиллята (40% об.): <strong class="text-[#3F6212]">53 × 100 / 40 = 132,5 мл</strong></p>
+          <p>• Вода: <strong class="text-[#18181B]">500 − (100 + 132,5 + 20 + 60 + 5) = 182,5 мл</strong></p>
+        `,
+        physchem: [
+          { label: 'Крепость (норма 15,0–30,0)', value: '21,0% об.' },
+          { label: 'Общий экстракт (≥ 10,0)', value: '25,2 г/100 см³' },
+          { label: 'Сахар в напитке', value: '24,1 г/100 см³' },
+          { label: 'Кислотность (0,1–1,5)', value: '0,52 г/100 см³' },
+        ],
+        components500: [
+          { name: 'Грибной настой', abv: '40,0', ml500: 100 },
+          { name: 'Ржаной дистиллят', abv: '40,0', ml500: 132.5 },
+          { name: 'Пряно-цитрусовый настой', abv: '60,0', ml500: 20 },
+          { name: 'Медовый сироп', abv: '—', ml500: 60 },
+          { name: 'Раствор лимонной кислоты (10%)', abv: '—', ml500: 5 },
+          { name: 'Вода питьевая исправленная', abv: '—', ml500: 182.5 },
+        ],
+      },
+    };
+
+    let currentVariant = 'apple';
+    let currentScaleMode = '05'; // '05' | '1000dal' | 'custom'
+
+    const btnApple = document.getElementById('btnApple');
+    const btnRye = document.getElementById('btnRye');
+    const scale05 = document.getElementById('scale05');
+    const scale1000dal = document.getElementById('scale1000dal');
+    const scaleCustom = document.getElementById('scaleCustom');
+    const customVolumeWrap = document.getElementById('customVolumeWrap');
+    const customVolumeInput = document.getElementById('customVolumeInput');
+    const recipeTitle = document.getElementById('recipeTitle');
+    const recipeUnit = document.getElementById('recipeUnit');
+    const thAmount = document.getElementById('thAmount');
+    const recipeTableBody = document.getElementById('recipeTableBody');
+    const alcoholCalcDetails = document.getElementById('alcoholCalcDetails');
+    const physchemCards = document.getElementById('physchemCards');
+    const blendBadge = document.getElementById('blendBadge');
+
+    function formatNumber(val) {
+      if (Number.isInteger(val)) return String(val);
+      return val.toFixed(1).replace('.', ',');
+    }
+
+    function renderBlending() {
+      const data = blendData[currentVariant];
+
+      // Обновление стиля кнопок вариантов
+      if (currentVariant === 'apple') {
+        btnApple.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-[#B45309] text-white';
+        btnRye.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-[#52525B] hover:text-[#18181B]';
+      } else {
+        btnRye.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-[#3F6212] text-white';
+        btnApple.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all text-[#52525B] hover:text-[#18181B]';
+      }
+
+      // Обновление стиля кнопок масштаба
+      [scale05, scale1000dal, scaleCustom].forEach((btn) => {
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF8F5] text-[#18181B] border border-[#E6E2DA] hover:bg-stone-100 transition-colors';
+      });
+
+      let multiplier = 1;
+      let scaleLabel = 'на 0,5 л';
+      let unitLabel = 'мл';
+
+      if (currentScaleMode === '05') {
+        scale05.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white transition-colors';
+        customVolumeWrap.classList.add('hidden');
+        multiplier = 1;
+        scaleLabel = 'на 0,5 л';
+        unitLabel = 'мл';
+      } else if (currentScaleMode === '1000dal') {
+        scale1000dal.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white transition-colors';
+        customVolumeWrap.classList.add('hidden');
+        // 1000 дал = 10 000 л = 20 × 0,5 л
+        multiplier = 20;
+        scaleLabel = 'на 1000 дал';
+        unitLabel = 'л';
+      } else {
+        scaleCustom.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-stone-900 text-white transition-colors';
+        customVolumeWrap.classList.remove('hidden');
+        const customLiters = Math.max(0.1, parseFloat(customVolumeInput.value) || 0.5);
+        multiplier = customLiters / 0.5;
+        scaleLabel = `на ${formatNumber(customLiters)} л`;
+        unitLabel = 'л';
+      }
+
+      recipeTitle.textContent = `Рецептура купажа ${data.name} (${scaleLabel})`;
+      recipeUnit.textContent = `Расход, ${unitLabel}`;
+      thAmount.textContent = `Расход, ${unitLabel}`;
+
+      let totalAmount = 0;
+      recipeTableBody.innerHTML = data.components500
+        .map((item) => {
+          const scaled = currentScaleMode === '05' ? item.ml500 : (item.ml500 * multiplier) / 1000;
+          totalAmount += scaled;
+          return `
+            <tr class="hover:bg-[#FAF8F5]/70 transition-colors">
+              <td class="py-3 px-5 font-medium text-[#18181B]">${item.name}</td>
+              <td class="py-3 px-5 text-[#52525B]">${item.abv}</td>
+              <td class="py-3 px-5 text-right font-semibold text-[#18181B]">${formatNumber(scaled)} ${unitLabel}</td>
+            </tr>
+          `;
+        })
+        .join('') + `
+          <tr class="bg-[#FAF8F5] font-bold">
+            <td class="py-3.5 px-5 text-[#18181B]">Итого купаж</td>
+            <td class="py-3.5 px-5 text-[#B45309]">${formatNumber(data.targetAbv)}% об.</td>
+            <td class="py-3.5 px-5 text-right text-[#18181B]">${formatNumber(totalAmount)} ${unitLabel}</td>
+          </tr>
+        `;
+
+      alcoholCalcDetails.innerHTML = data.calcSummary;
+
+      physchemCards.innerHTML = data.physchem
+        .map(
+          (p) => `
+          <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E2DA]">
+            <span class="block text-[11px] text-[#52525B] leading-snug">${p.label}</span>
+            <span class="block text-base font-bold text-[#18181B] mt-1">${p.value}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      const scaledAlcohol =
+        currentScaleMode === '05'
+          ? `${data.totalAbsAlcohol500} мл б.с.`
+          : `${formatNumber((data.totalAbsAlcohol500 * multiplier) / 1000)} л б.с.`;
+
+      blendBadge.textContent = `Целевая крепость: ${formatNumber(data.targetAbv)}% об. • Безводный спирт: ${scaledAlcohol}`;
+    }
+
+    btnApple.addEventListener('click', () => {
+      currentVariant = 'apple';
+      renderBlending();
+    });
+
+    btnRye.addEventListener('click', () => {
+      currentVariant = 'rye';
+      renderBlending();
+    });
+
+    scale05.addEventListener('click', () => {
+      currentScaleMode = '05';
+      renderBlending();
+    });
+
+    scale1000dal.addEventListener('click', () => {
+      currentScaleMode = '1000dal';
+      renderBlending();
+    });
+
+    scaleCustom.addEventListener('click', () => {
+      currentScaleMode = 'custom';
+      renderBlending();
+    });
+
+    customVolumeInput.addEventListener('input', () => {
+      if (currentScaleMode === 'custom') {
+        renderBlending();
+      }
+    });
+
+    renderBlending();
+
+    // Инициализация графиков Chart.js
+    const chartFont = { family: "'Inter', sans-serif", size: 12 };
+
+    // 1. Динамика сухих веществ при брожении яблочного сусла (недели 1–4)
+    new Chart(document.getElementById('fermentationChart'), {
+      type: 'line',
+      data: {
+        labels: ['1-я неделя', '2-я неделя', '3-я неделя', '4-я неделя'],
+        datasets: [
+          {
+            label: 'Концентрация СВ (рефрактометр), %',
+            data: [23, 16, 8, 7],
+            borderColor: '#B45309',
+            backgroundColor: 'rgba(180, 83, 9, 0.12)',
+            borderWidth: 3,
+            pointRadius: 5,
+            pointBackgroundColor: '#B45309',
+            tension: 0.25,
+            fill: true,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { font: chartFont, color: '#18181B' } },
+          tooltip: {
+            callbacks: {
+              afterLabel: (ctx) => {
+                const degrees = ['0,0%', '30,4%', '65,2%', '69,6%'];
+                return `Кажущаяся степень сбраживания: ${degrees[ctx.dataIndex]}`;
+              },
+            },
+          },
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 26,
+            ticks: { font: chartFont, color: '#52525B', callback: (v) => v + '%' },
+            grid: { color: '#EFECE6' },
+          },
+          x: {
+            ticks: { font: chartFont, color: '#52525B' },
+            grid: { display: false },
+          },
+        },
+      },
+    });
+
+    // 2. Выход фракций при дробной перегонке ржаного спирта-сырца (2000 мл)
+    new Chart(document.getElementById('fractionsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Головная (78,2–79,5 °C)', 'Средняя (79,5–86,0 °C)', 'Хвостовая (86,0–96,5 °C)'],
+        datasets: [
+          {
+            label: 'Объём фракции, мл',
+            data: [100, 1600, 300],
+            backgroundColor: ['#A16207', '#3F6212', '#78716C'],
+            borderRadius: 8,
+            maxBarThickness: 64,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              afterLabel: (ctx) => {
+                const abvList = ['83,0% об.', '40,0% об.', '26,0% об.'];
+                return `Средняя крепость: ${abvList[ctx.dataIndex]}`;
+              },
+            },
+          },
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 1800,
+            ticks: { font: chartFont, color: '#52525B', callback: (v) => v + ' мл' },
+            grid: { color: '#EFECE6' },
+          },
+          x: {
+            ticks: { font: chartFont, color: '#52525B' },
+            grid: { display: false },
+          },
+        },
+      },
+    });
+
+    // 3. Органолептическая оценка (дескрипторы: прозрачность, вкус, цвет, запах, аромат)
+    new Chart(document.getElementById('sensoryChart'), {
+      type: 'radar',
+      data: {
+        labels: ['Прозрачность', 'Вкус', 'Цвет', 'Запах', 'Аромат'],
+        datasets: [
+          {
+            label: 'На яблочном дистилляте (итого 22 балла)',
+            data: [5, 3.8, 5, 4, 4.2],
+            borderColor: '#B45309',
+            backgroundColor: 'rgba(217, 119, 6, 0.16)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#B45309',
+          },
+          {
+            label: 'На ржаном дистилляте (итого 23 балла)',
+            data: [5, 4.5, 5, 4, 4.3],
+            borderColor: '#3F6212',
+            backgroundColor: 'rgba(63, 98, 18, 0.16)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#3F6212',
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { font: chartFont, color: '#18181B' } },
+        },
+        scales: {
+          r: {
+            min: 0,
+            max: 5,
+            ticks: { stepSize: 1, font: chartFont, color: '#52525B', backdropColor: 'transparent' },
+            grid: { color: '#E6E2DA' },
+            angleLines: { color: '#E6E2DA' },
+            pointLabels: { font: { ...chartFont, weight: '600' }, color: '#18181B' },
+          },
+        },
+      },
+    });
+  </script>
+</body>
+</html>
